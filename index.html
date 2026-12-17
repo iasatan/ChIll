@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#172b28">
+    <meta name="description" content="A chess-piece twist on classic Nine Men's Morris. Play offline on one device.">
+    <title>Chess Mill — A Chess-Piece Morris Game</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+    <script src="game.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="Chess Mill home">
+          <span class="brand-mark" aria-hidden="true">♞</span>
+          <span>CHESS <span class="brand-accent">MILL</span></span>
+        </a>
+        <span class="offline-label"><span class="offline-dot"></span> OFFLINE READY</span>
+      </header>
+
+      <section id="setup-screen" class="screen setup-screen" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">A new take on a classic</p>
+          <h1 id="page-title">Chess pieces.<br><span>Mill rules.</span></h1>
+          <p class="intro-copy">Build a lineup, form a mill, and outplay your opponent on the classic 24-point board.</p>
+        </div>
+
+        <div class="setup-card">
+          <div class="setup-heading">
+            <div>
+              <p class="eyebrow">Choose your armies</p>
+              <h2>Pick your pieces</h2>
+            </div>
+            <span class="setup-limit">3–9 each</span>
+          </div>
+          <p class="setup-help">Select at least 3 and up to 9 pieces per player. Each piece type is limited to a standard chess set.</p>
+          <div id="lineup-choices" class="lineup-choices"></div>
+          <div class="setup-footer">
+            <span id="setup-error" class="inline-error" role="status"></span>
+            <button id="start-game" class="primary-button" type="button">Start game <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <details class="rules-card">
+          <summary>How to play</summary>
+          <ul>
+            <li>Take turns placing your chosen pieces on any empty point. Then move one piece per turn.</li>
+            <li>Three of your pieces in a marked line make a <strong>mill</strong>. Remove an opponent's piece; pieces in a mill are protected unless all their pieces are in mills.</li>
+            <li>Rooks slide along ranks and files, bishops along diagonals, and queens either way. Kings step to the next marked point. Pawns step to the next point toward the opponent.</li>
+            <li>Knights jump in a fixed chess L: two grid units in one direction and one at a right angle, landing only on an empty marked point. Sliding pieces cannot jump over another piece. With three pieces left, a player may fly to any empty point.</li>
+            <li>Win by leaving your opponent with fewer than three pieces or no legal move.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="game-screen" class="screen game-screen" aria-label="Chess Mill game" hidden>
+        <div class="game-topbar">
+          <div>
+            <p class="eyebrow">Pass and play</p>
+            <h1>Chess Mill</h1>
+          </div>
+          <button id="new-game" class="quiet-button" type="button">New game</button>
+        </div>
+
+        <div class="game-layout">
+          <div class="board-wrap">
+            <div class="board-frame">
+              <svg id="mill-board" class="mill-board" viewBox="0 0 720 720" role="group" aria-label="Mill board">
+                <g class="board-lines" aria-hidden="true">
+                  <path d="M60 60H660V660H60V60 M160 160H560V560H160V160 M260 260H460V460H260V260"></path>
+                  <path d="M360 60V260 M660 360H460 M360 660V460 M60 360H260"></path>
+                </g>
+                <g id="board-points"></g>
+              </svg>
+            </div>
+            <p id="board-hint" class="board-hint"></p>
+          </div>
+
+          <aside class="game-panel">
+            <div class="turn-card">
+              <div id="turn-indicator" class="turn-indicator" aria-hidden="true"></div>
+              <div>
+                <p id="phase-label" class="eyebrow">PLACEMENT</p>
+                <h2 id="turn-title">Player 1's turn</h2>
+              </div>
+            </div>
+            <p id="game-message" class="game-message" aria-live="polite"></p>
+            <div id="piece-picker" class="piece-picker"></div>
+            <div class="player-summaries">
+              <div id="player-summary-0" class="player-summary"></div>
+              <div id="player-summary-1" class="player-summary"></div>
+            </div>
+            <div class="panel-note">
+              <span aria-hidden="true">♙</span>
+              <p>A new mill removes one enemy piece. Pieces move like chess, but captures only happen through mills.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span>Made for the board, wherever you are.</span>
+        <span>No accounts. No internet needed after loading.</span>
+      </footer>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

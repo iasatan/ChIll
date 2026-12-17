@@ -1,0 +1,18 @@
+{
+  "name": "Chess Mill",
+  "short_name": "Chess Mill",
+  "description": "A chess-piece twist on classic Nine Men's Morris.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#172b28",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

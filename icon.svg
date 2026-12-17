@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#172b28"/>
+  <path d="M106 106h300v300H106zM156 156h200v200H156zM206 206h100v100H206zM256 106v100m150 50H306M256 406V306M106 256h100" fill="none" stroke="#88a98f" stroke-linecap="round" stroke-linejoin="round" stroke-width="14"/>
+  <g fill="#f7f3e8" stroke="#283e34" stroke-width="4" paint-order="stroke fill" font-family="Georgia,serif" font-size="54" text-anchor="middle" dominant-baseline="central">
+    <text x="256" y="106">♙</text>
+    <text x="406" y="256">♞</text>
+    <text x="256" y="406">♟</text>
+    <text x="106" y="256">♘</text>
+  </g>
+</svg>

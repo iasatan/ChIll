@@ -44,6 +44,13 @@
     MILLS.push([midpoint, 8 + midpoint, 16 + midpoint]);
   }
 
+  const CONNECTED_POINTS = POINTS.map(() => []);
+  for (const [first, middle, last] of MILLS) {
+    CONNECTED_POINTS[first].push(middle);
+    CONNECTED_POINTS[middle].push(first, last);
+    CONNECTED_POINTS[last].push(middle);
+  }
+
   function getPieceDefinition(type) {
     return PIECES.find((piece) => piece.type === type);
   }
@@ -107,6 +114,31 @@
 
   function pointAt(index) {
     return POINTS[index];
+  }
+
+  function stepAlongLine(fromIndex, dx, dy) {
+    if (fromIndex === undefined) return undefined;
+    const start = pointAt(fromIndex);
+    return CONNECTED_POINTS[fromIndex].find((index) => {
+      const { x, y } = pointAt(index);
+      return Math.sign(x - start.x) === dx && Math.sign(y - start.y) === dy;
+    });
+  }
+
+  function knightDestinations(fromIndex) {
+    const destinations = new Set();
+    for (const [dx, dy] of ORTHOGONAL_DIRECTIONS) {
+      const straight = stepAlongLine(fromIndex, dx, dy);
+      const twice = stepAlongLine(straight, dx, dy);
+      for (const [turnX, turnY] of [[-dy, dx], [dy, -dx]]) {
+        const longThenShort = stepAlongLine(twice, turnX, turnY);
+        const short = stepAlongLine(fromIndex, turnX, turnY);
+        const shortThenLong = stepAlongLine(stepAlongLine(short, dx, dy), dx, dy);
+        if (longThenShort !== undefined) destinations.add(longThenShort);
+        if (shortThenLong !== undefined) destinations.add(shortThenLong);
+      }
+    }
+    return [...destinations];
   }
 
   function pointsOnRay(startIndex, dx, dy) {
@@ -179,13 +211,7 @@
 
     const type = piece.type;
     if (type === "knight") {
-      const start = pointAt(fromIndex);
-      return POINTS.flatMap((point, index) => {
-        const dx = Math.abs(point.x - start.x);
-        const dy = Math.abs(point.y - start.y);
-        const isKnightJump = (dx === 2 && dy === 1) || (dx === 1 && dy === 2);
-        return isKnightJump && !state.board[index] ? [index] : [];
-      });
+      return knightDestinations(fromIndex).filter((index) => !state.board[index]);
     }
 
     const directions = type === "bishop"

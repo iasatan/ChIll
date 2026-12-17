@@ -89,21 +89,25 @@ test("rooks slide along marked ranks and files without passing blockers", () => 
   assert(!moves.includes(2));
 });
 
-test("knights jump exactly two grid units by one, without stretching across gaps", () => {
+test("knights jump two connected steps and one perpendicular, in either order", () => {
   const game = createGame([lineup, lineup]);
   game.phase = "moving";
   putPiece(game, 21, 0, "knight");
   putPiece(game, 0, 0, "rook");
-  putPiece(game, 1, 0, "rook");
+  putPiece(game, 5, 0, "rook");
   putPiece(game, 2, 0, "bishop");
-  putPiece(game, 8, 1, "rook");
-  putPiece(game, 17, 1, "bishop");
-  putPiece(game, 12, 1, "knight");
-  putPiece(game, 14, 1, "rook");
+  putPiece(game, 13, 1, "rook");
 
-  const moves = legalMovesForPiece(game, 21);
-  assert(!moves.includes(10), "the middle square's upper-right corner is two units across and three up");
-  assert.deepEqual(moves, [11, 15, 16, 18]);
+  const moves = new Set(legalMovesForPiece(game, 21));
+  assert(moves.has(4) && moves.has(6), "both outer bottom corners are valid, even with pieces on both intermediate points");
+  assert(moves.has(18), "one right, then two up reaches the inner upper-right corner");
+  assert(!moves.has(10), "can't jump to the middle upper-right corner across the unconnected center");
+
+  putPiece(game, 6, 1, "bishop");
+  assert(!legalMovesForPiece(game, 21).includes(6), "can't land on an occupied corner");
+  assert.throws(() => mill.movePiece(game, pointId(21), pointId(10)), /cannot move/);
+  mill.movePiece(game, pointId(21), pointId(4));
+  assert.deepEqual(game.board[4], { player: 0, type: "knight" });
 });
 
 test("pawns advance toward the opponent and three-piece players may fly", () => {

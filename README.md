@@ -24,7 +24,7 @@ Run `node --test tests/game.test.js` with Node.js 18 or newer.
 - Each player chooses 3–9 pieces, up to the normal chess-set limits: 1 king, 1 queen, 2 rooks, 2 bishops, 2 knights and 8 pawns.
 - Players alternate placing their chosen pieces on the 24 points. They then move one piece per turn.
 - A newly formed mill is three same-color pieces on one of the board's 16 marked lines. It lets the player remove an opponent's piece, preferring pieces outside mills.
-- Rooks slide on ranks and files; bishops on diagonals; queens in either direction. Kings step to the next marked point in any direction, and pawns step to the next point toward the opposite side.
+- Rooks slide on ranks and files; bishops on diagonals, plus one step to the adjacent ring corners from an edge midpoint; queens in either direction. Kings step to the next marked point in any direction, and pawns step to the next point toward the opposite side.
 - Knights jump in an L along the printed lines: two connections straight and one perpendicular, in either order. A connection is one step regardless of its length. They can jump over pieces but must land on an empty marked point.
 - Sliding pieces cannot jump over an occupied point. Captures happen only by forming a mill.
 - Once a player has three pieces on the board, they may fly to any empty point. A player loses with fewer than three pieces or no legal move.

@@ -221,6 +221,15 @@
         : DIRECTIONS;
     const destinations = new Set();
 
+    // From an edge midpoint, a bishop may also step to the adjacent corners of its ring.
+    if (type === "bishop" && pointAt(fromIndex).position % 2 === 1) {
+      const { ring, position } = pointAt(fromIndex);
+      for (const offset of [1, 7]) {
+        const corner = ring * 8 + (position + offset) % 8;
+        if (!state.board[corner]) destinations.add(corner);
+      }
+    }
+
     for (const [dx, dy] of directions) {
       if (type === "pawn" && dy !== (piece.player === 0 ? 1 : -1)) continue;
       const ray = pointsOnRay(fromIndex, dx, dy);

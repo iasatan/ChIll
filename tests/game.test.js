@@ -134,3 +134,17 @@ test("pawns advance toward the opponent and three-piece players may fly", () => 
     game.board[index] ? [] : [index]
   ));
 });
+
+test("a bishop on an edge midpoint can also step to adjacent ring corners", () => {
+  const game = createGame([lineup, lineup]);
+  game.phase = "moving";
+  putPiece(game, 1, 0, "bishop");
+  putPiece(game, 0, 0, "rook");
+  putPiece(game, 20, 0, "rook");
+  putPiece(game, 23, 0, "rook");
+  putPiece(game, 12, 1, "rook");
+  putPiece(game, 13, 1, "rook");
+  putPiece(game, 14, 1, "rook");
+
+  assert.deepEqual(mill.legalMovesForPiece(game, 1).sort((a, b) => a - b), [2, 3, 7]);
+});

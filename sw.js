@@ -1,9 +1,11 @@
 "use strict";
 
-const CACHE_NAME = "chess-mill-v3";
+const CACHE_NAME = "chess-mill-v4";
 const APP_FILES = [
   "./",
   "./index.html",
+  "./help.html",
+  "./moves.svg",
   "./styles.css",
   "./game.js",
   "./app.js",
